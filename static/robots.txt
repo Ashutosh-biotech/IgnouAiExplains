@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /oauth/
+Disallow: /api/
+Disallow: /markdownx/
+
+Sitemap: https://yourdomain.pythonanywhere.com/sitemap.xml

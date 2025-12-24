@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Content Not Found - IGNOU Notes Hub{% endblock %}
+
+{% block content %}
+<div class="container page-content">
+    <div class="error-card">
+        <span class="error-icon">📄❌</span>
+        <h1>Content Not Found</h1>
+        <p>
+            The markdown file for <strong>{{ content.title }}</strong> could not be found.
+        </p>
+        <p class="error-path">
+            Expected path: <code>{{ content.file_path }}</code>
+        </p>
+        <div class="error-actions">
+            <a href="{% url 'notes:subject_detail' subject.code %}" class="btn btn-primary">
+                Back to {{ subject.code }}
+            </a>
+            <a href="{% url 'notes:subject_list' %}" class="btn btn-secondary">
+                All Subjects
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

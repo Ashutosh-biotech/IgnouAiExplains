@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Account Locked - IGNOU Notes Hub{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center px-4 py-12">
+    <div class="text-center max-w-lg animate-scale-in">
+        <!-- Card -->
+        <div
+            class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-red-200 dark:border-red-800 overflow-hidden">
+            <!-- Header -->
+            <div class="p-8 bg-gradient-to-br from-red-50 to-orange-50 dark:from-gray-800 dark:to-gray-800">
+                <span class="text-6xl block mb-4">🔒</span>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Account Temporarily Locked</h1>
+            </div>
+
+            <!-- Body -->
+            <div class="p-8">
+                <!-- Warning Box -->
+                <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-6">
+                    <p class="text-red-700 dark:text-red-400 font-medium mb-2">
+                        Too many failed login attempts detected.
+                    </p>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">
+                        ⏱️ Wait Time: {{ lockout_time }}
+                    </p>
+                </div>
+
+                <!-- Info -->
+                <div class="text-left space-y-4 text-sm text-gray-600 dark:text-gray-400">
+                    <div>
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Why am I seeing this?</h3>
+                        <p>For your security, we temporarily lock accounts after multiple failed login attempts to
+                            protect against unauthorized access.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">What can I do?</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Wait {{ lockout_time }} before trying again</li>
+                            <li>Make sure you're using the correct Google account</li>
+                            <li>Clear your browser cache if issues persist</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-8 pb-8">
+                <a href="{% url 'core:home' %}"
+                    class="w-full inline-flex items-center justify-center px-6 py-3 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-medium rounded-xl transition-colors">
+                    Return to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

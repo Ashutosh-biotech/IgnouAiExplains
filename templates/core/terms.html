@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Terms of Service - IGNOU Notes Hub{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header -->
+    <header class="mb-12 text-center animate-fade-in">
+        <h1 class="text-4xl font-bold mb-4">Terms of Service</h1>
+        <p class="text-gray-600 dark:text-gray-400">Last updated: December 2024</p>
+    </header>
+
+    <!-- Content -->
+    <article class="prose prose-lg dark:prose-invert max-w-none bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 animate-slide-up">
+        
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+            By accessing and using IGNOU Notes Hub ("the Service"), you agree to be bound by these Terms of Service. 
+            If you do not agree to these terms, please do not use the Service.
+        </p>
+
+        <h2>2. Description of Service</h2>
+        <p>
+            IGNOU Notes Hub provides free study materials, notes, and practice questions for IGNOU (Indira Gandhi National Open University) students. 
+            Our service includes:
+        </p>
+        <ul>
+            <li>📝 Course notes and study materials</li>
+            <li>❓ Practice questions for exam preparation</li>
+            <li>📊 Study progress tracking</li>
+            <li>⏱️ Reading time analytics</li>
+        </ul>
+
+        <h2>3. User Accounts</h2>
+        <p>To track your study progress, you must sign in using Google OAuth. By creating an account, you agree that:</p>
+        <ul>
+            <li>You will provide accurate information</li>
+            <li>You are responsible for maintaining the security of your account</li>
+            <li>You will not share your account with others</li>
+        </ul>
+
+        <h2>4. Acceptable Use</h2>
+        <p>You agree NOT to:</p>
+        <ul>
+            <li>Use the Service for any illegal purpose</li>
+            <li>Attempt to gain unauthorized access to our systems</li>
+            <li>Scrape or mass-download content</li>
+            <li>Redistribute our content commercially without permission</li>
+        </ul>
+
+        <h2>5. Content Ownership</h2>
+        <p>
+            Study materials provided are compiled for educational purposes. We respect intellectual property rights and 
+            provide content under fair use for education. If you believe any content infringes your rights, please contact us.
+        </p>
+
+        <h2>6. Disclaimer</h2>
+        <p>
+            The Service is provided "as is" without warranties. We do not guarantee that:
+        </p>
+        <ul>
+            <li>Content is 100% accurate or complete</li>
+            <li>The Service will be uninterrupted</li>
+            <li>Using our materials guarantees exam success</li>
+        </ul>
+
+        <h2>7. Limitation of Liability</h2>
+        <p>
+            IGNOU Notes Hub shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.
+        </p>
+
+        <h2>8. Changes to Terms</h2>
+        <p>
+            We may update these terms at any time. Continued use of the Service after changes constitutes acceptance of the new terms.
+        </p>
+
+        <h2>9. Contact</h2>
+        <p>
+            For questions about these Terms, contact us at: <a href="mailto:support@ignounoteshub.com">support@ignounoteshub.com</a>
+        </p>
+    </article>
+
+    <!-- Back Link -->
+    <div class="mt-8 text-center">
+        <a href="{% url 'core:home' %}" class="text-primary-600 dark:text-primary-400 hover:underline">
+            ← Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}
