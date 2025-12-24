@@ -247,22 +247,28 @@
                     </span>
                     {% endif %}
                 </div>
-                </div>
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">{{ content.title }}</h1>
 
-                {% if content.get_video_id %}
-                <div class="mb-8 rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 bg-black">
-                    <div class="relative w-full pb-[56.25%]"> <!-- 16:9 Aspect Ratio -->
-                        <iframe 
-                            src="https://www.youtube.com/embed/{{ content.get_video_id }}" 
-                            title="{{ content.title }}"
-                            class="absolute top-0 left-0 w-full h-full"
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
+                {% if content.video_url %}
+                <a href="{{ content.video_url }}" target="_blank" rel="noopener noreferrer" class="block mb-8 group">
+                    <div class="relative w-full rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 bg-gray-900 aspect-video group-hover:ring-4 ring-primary-500/30 transition-all duration-300">
+                        <!-- Thumbnail Background (using high-res maxresdefault) -->
+                        <img src="https://img.youtube.com/vi/{{ content.get_video_id|default:'' }}/maxresdefault.jpg" 
+                             alt="Video Thumbnail" 
+                             class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity"
+                             onerror="this.src='https://img.youtube.com/vi/{{ content.get_video_id|default:'' }}/hqdefault.jpg'">
+                        
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <span class="mt-4 text-white font-medium text-lg drop-shadow-md">Watch on YouTube ↗</span>
+                        </div>
                     </div>
-                </div>
+                </a>
                 {% endif %}
             </header>
 
@@ -326,28 +332,30 @@
 
     // Track reading time (every 30 seconds while on page)
     {% if user.is_authenticated %}
-    let readingTime = 0;
-    const trackInterval = setInterval(() => {
-        readingTime += 0.5; // 30 seconds = 0.5 minutes
-        if (readingTime >= 1) {
-            fetch('/api/update-reading-time/', {
-                method: 'POST',
-                headers: {
-                    'X-CSRFToken': '{{ csrf_token }}',
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    subject_id: {{ subject.id }},
-                content_id: {{ content.id }},
-        minutes: readingTime
-    })
-        });
-    readingTime = 0;
-    }
-}, 30000);
+    (function() {
+        let readingTime = 0;
+        const trackInterval = setInterval(() => {
+            readingTime += 0.5; // 30 seconds = 0.5 minutes
+            if (readingTime >= 1) {
+                fetch('/api/update-reading-time/', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        subject_id: {{ subject.id }},
+                        content_id: {{ content.id }},
+                        minutes: readingTime
+                    })
+                });
+                readingTime = 0;
+            }
+        }, 30000);
 
-    // Clear interval when leaving page
-    window.addEventListener('beforeunload', () => clearInterval(trackInterval));
+        // Clear interval when leaving page
+        window.addEventListener('beforeunload', () => clearInterval(trackInterval));
+    })();
     {% endif %}
 </script>
 {% endblock %}
