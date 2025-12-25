@@ -131,8 +131,8 @@ def toggle_complete(request, content_id):
     progress.update_completion_pct()
     
     # Calculate new progress
-    total = content.subject.content_blocks.filter(content_type='note').count()
-    completed = progress.completed_content.filter(content_type='note').count()
+    total = content.subject.content_blocks.filter(content_type='note', is_active=True).count()
+    completed = progress.completed_content.filter(content_type='note', is_active=True).count()
     percentage = int((completed / total) * 100) if total > 0 else 0
     
     return JsonResponse({

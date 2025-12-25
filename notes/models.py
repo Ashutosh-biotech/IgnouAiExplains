@@ -133,10 +133,10 @@ class UserProgress(models.Model):
     
     def get_progress_percentage(self):
         """Calculate completion percentage."""
-        total = self.subject.content_blocks.filter(content_type='note').count()
+        total = self.subject.content_blocks.filter(content_type='note', is_active=True).count()
         if total == 0:
             return 0
-        completed = self.completed_content.filter(content_type='note').count()
+        completed = self.completed_content.filter(content_type='note', is_active=True).count()
         return int((completed / total) * 100)
     
     def update_completion_pct(self):

@@ -27,14 +27,14 @@ def dashboard(request):
     total_time = 0
     
     for subject in subjects:
-        total_content = subject.content_blocks.filter(content_type='note').count()
+        total_content = subject.content_blocks.filter(content_type='note', is_active=True).count()
         
         user_progress, created = UserProgress.objects.get_or_create(
             user=request.user,
             subject=subject
         )
         
-        completed_count = user_progress.completed_content.count()
+        completed_count = user_progress.completed_content.filter(content_type='note', is_active=True).count()
         percentage = int((completed_count / total_content) * 100) if total_content > 0 else 0
         
         total_time += user_progress.time_spent_minutes
