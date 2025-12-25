@@ -19,28 +19,27 @@ An **account** is like a **personal diary** for each item/person in business.
 
 **T-Account Format** (looks like letter 'T'):
 
-```
-Dr. (Left Side)        Name of Account        Cr. (Right Side)
-```
+> Dr. (Left Side)        Name of Account        Cr. (Right Side)
 
 - **Dr. (Debit)** = Left side = **Receiving** side
 - **Cr. (Credit)** = Right side = **Giving** side
 
 **Example - Cash Account:**
-```
-Dr. (Cash Coming In)    |     Cr. (Cash Going Out)
-₹5000 (Owner's capital) | ₹1000 (Rent paid)
-```
+
+|-------------------------------|------------------------------------|
+|Dr. (Cash Coming In)    |     Cr. (Cash Going Out)|
+|₹5000 (Owner's capital) | ₹1000 (Rent paid)|
+|----------------------------------|-----------------------------------|
 
 ### **3. 3 TYPES OF ACCOUNTS (Classification)**
 
 **Remember this Golden Rule: "All business transactions are about 3 things"**
 
-| Type | What It Is | Examples | Mnemonic |
-|------|------------|----------|----------|
-| **PERSONAL** | People/Companies you deal with | Ram's Account, Bank Account | **P**eople |
-| **REAL** | Things/Assets you own | Cash, Furniture, Machinery | **R**eal things |
-| **NOMINAL** | Income/Expenses | Salary, Rent, Commission | **N**ames of money flows |
+| Type         | What It Is                     | Examples                    | Mnemonic                 |
+| ------------ | ------------------------------ | --------------------------- | ------------------------ |
+| **PERSONAL** | People/Companies you deal with | Ram's Account, Bank Account | **P**eople               |
+| **REAL**     | Things/Assets you own          | Cash, Furniture, Machinery  | **R**eal things          |
+| **NOMINAL**  | Income/Expenses                | Salary, Rent, Commission    | **N**ames of money flows |
 
 **Special Note:** Outstanding Salary, Prepaid Rent = **Representative Personal Accounts** (they represent people even if name doesn't show person)
 
@@ -52,11 +51,11 @@ Dr. (Cash Coming In)    |     Cr. (Cash Going Out)
 
 **Real Life Examples:**
 
-| Transaction | Receiving (Debit) | Giving (Credit) | Why? |
-|-------------|-------------------|-----------------|------|
-| Start business with ₹50,000 cash | Cash A/c **Dr.** | Capital A/c **Cr.** | Cash comes in, Owner gives money |
-| Buy goods for ₹5,000 cash | Goods A/c **Dr.** | Cash A/c **Cr.** | Goods come in, Cash goes out |
-| Sell goods for ₹12,000 cash | Cash A/c **Dr.** | Goods A/c **Cr.** | Cash comes in, Goods go out |
+| Transaction                      | Receiving (Debit) | Giving (Credit)     | Why?                             |
+| -------------------------------- | ----------------- | ------------------- | -------------------------------- |
+| Start business with ₹50,000 cash | Cash A/c **Dr.**  | Capital A/c **Cr.** | Cash comes in, Owner gives money |
+| Buy goods for ₹5,000 cash        | Goods A/c **Dr.** | Cash A/c **Cr.**    | Goods come in, Cash goes out     |
+| Sell goods for ₹12,000 cash      | Cash A/c **Dr.**  | Goods A/c **Cr.**   | Cash comes in, Goods go out      |
 
 **Golden Rule:** Every Debit = Equal Credit Amount
 
@@ -64,7 +63,7 @@ Dr. (Cash Coming In)    |     Cr. (Cash Going Out)
 
 **These 3 rules will solve 100% of your problems!** Learn them like a poem:
 
-```
+```md
 **PERSONAL Accounts:**  Debit Receiver, Credit Giver
 **REAL Accounts:**     Debit what Comes In, Credit what Goes Out  
 **NOMINAL Accounts:**  Debit Expenses/Losses, Credit Income/Gains
