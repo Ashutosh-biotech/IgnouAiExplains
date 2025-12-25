@@ -36,7 +36,6 @@ INSTALLED_APPS = [
     'django.contrib.sitemaps',  # For sitemap.xml
     
     # Third-party apps
-    'axes',                    # Brute-force protection
     'social_django',           # Google OAuth
     'markdownx',               # Markdown admin editor
     
@@ -55,7 +54,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'axes.middleware.AxesMiddleware',  # Must be after AuthenticationMiddleware
 ]
 
 ROOT_URLCONF = 'mysite.urls'
@@ -119,7 +117,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # AUTHENTICATION BACKENDS (Google OAuth Only)
 # ============================================
 AUTHENTICATION_BACKENDS = [
-    'axes.backends.AxesStandaloneBackend',  # Must be first for django-axes
     'social_core.backends.google.GoogleOAuth2',
     'django.contrib.auth.backends.ModelBackend',  # For admin access
 ]
@@ -153,17 +150,6 @@ SOCIAL_AUTH_PIPELINE = (
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/dashboard/'
 LOGOUT_REDIRECT_URL = '/'
-
-# ============================================
-# DJANGO-AXES SECURITY CONFIGURATION
-# ============================================
-# 12-hour lockout after 5 failed attempts
-AXES_FAILURE_LIMIT = 5
-AXES_COOLOFF_TIME = 12  # Hours
-AXES_LOCKOUT_CALLABLE = 'accounts.views.axes_lockout_view'
-AXES_RESET_ON_SUCCESS = True
-AXES_ENABLE_ACCESS_FAILURE_LOG = True
-AXES_LOCKOUT_PARAMETERS = ['ip_address', 'username']
 
 # ============================================
 # NOTES CONTENT CONFIGURATION

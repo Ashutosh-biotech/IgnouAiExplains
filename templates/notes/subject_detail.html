@@ -2,6 +2,20 @@
 
 {% block title %}{{ subject.code }} - {{ subject.title }} | IGNOU Notes Hub{% endblock %}
 
+{% block meta %}
+<meta name="description" content="Study notes, practice questions, and resources for {{ subject.code }} - {{ subject.title }}.">
+<meta property="og:title" content="{{ subject.code }} - {{ subject.title }} | IGNOU Notes Hub">
+<meta property="og:description" content="{{ subject.description|default:'Study notes, practice questions, and exam resources.'|truncatechars:160 }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:type" content="article">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ subject.code }} - {{ subject.title }}">
+<meta name="twitter:description" content="{{ subject.description|default:'Study notes and exam resources.'|truncatechars:160 }}">
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+{% endblock %}
+
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 

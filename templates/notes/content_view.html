@@ -3,6 +3,28 @@
 
 {% block title %}{{ content.title }} - {{ subject.code }} | IGNOU Notes Hub{% endblock %}
 
+{% block meta %}
+<meta name="description" content="{{ meta_description }}">
+<meta property="og:title" content="{{ content.title }} - {{ subject.code }}">
+<meta property="og:description" content="{{ meta_description }}">
+{% if content.video_url %}
+<meta property="og:image" content="https://img.youtube.com/vi/{{ content.get_video_id }}/maxresdefault.jpg">
+{% else %}
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+{% endif %}
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:type" content="article">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ content.title }} - {{ subject.code }}">
+<meta name="twitter:description" content="{{ meta_description }}">
+{% if content.video_url %}
+<meta name="twitter:image" content="https://img.youtube.com/vi/{{ content.get_video_id }}/maxresdefault.jpg">
+{% else %}
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+{% endif %}
+{% endblock %}
+
 {% block extra_css %}
 <style>
     /* Scroll offset for fixed navbar */

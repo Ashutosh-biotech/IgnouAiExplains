@@ -7,6 +7,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="IGNOU Notes Hub - Clean, fast-loading study materials for IGNOU students">
     <title>{% block title %}IGNOU Notes Hub{% endblock %}</title>
+
+    <!-- SEO & Social Media Meta Tags -->
+    {% block meta %}
+    <meta name="description" content="IGNOU Notes Hub - Clean, fast-loading study materials for IGNOU students">
+    <meta property="og:title" content="IGNOU Notes Hub">
+    <meta property="og:description" content="Clean, fast-loading, and organized study materials for IGNOU students. Track progress and practice questions.">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IGNOU Notes Hub">
+    <meta name="twitter:description" content="Clean, fast-loading, and organized study materials for IGNOU students.">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+    {% endblock %}
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">

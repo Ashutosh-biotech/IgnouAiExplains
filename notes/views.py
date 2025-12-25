@@ -99,6 +99,13 @@ def content_view(request, code, slug):
     prev_content = all_notes[current_idx - 1] if current_idx > 0 else None
     next_content = all_notes[current_idx + 1] if current_idx < len(all_notes) - 1 else None
     
+    # Generate meta description from content
+    from django.utils.html import strip_tags
+    plain_text = strip_tags(html_content)
+    meta_description = plain_text[:160] + '...' if len(plain_text) > 160 else plain_text
+    # Remove extra whitespace/newlines
+    meta_description = " ".join(meta_description.split())
+
     return render(request, 'notes/content_view.html', {
         'subject': subject,
         'content': content,
@@ -107,6 +114,7 @@ def content_view(request, code, slug):
         'is_completed': is_completed,
         'prev_content': prev_content,
         'next_content': next_content,
+        'meta_description': meta_description,
     })
 
 
