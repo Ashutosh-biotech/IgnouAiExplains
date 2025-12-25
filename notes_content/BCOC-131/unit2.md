@@ -64,9 +64,9 @@ An **account** is like a **personal diary** for each item/person in business.
 **These 3 rules will solve 100% of your problems!** Learn them like a poem:
 
 ```md
-**PERSONAL Accounts:**  Debit Receiver, Credit Giver
-**REAL Accounts:**     Debit what Comes In, Credit what Goes Out  
-**NOMINAL Accounts:**  Debit Expenses/Losses, Credit Income/Gains
+PERSONAL Accounts:  Debit Receiver, Credit Giver
+REAL Accounts:      Debit what Comes In, Credit what Goes Out  
+NOMINAL Accounts:   Debit Expenses/Losses, Credit Income/Gains
 ```
 
 **Easy Memory Trick - "DR. CR."**
