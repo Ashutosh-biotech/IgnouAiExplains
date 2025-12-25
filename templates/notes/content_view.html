@@ -339,6 +339,15 @@
     // Toggle completion
     document.querySelectorAll('[id^="toggleComplete"]').forEach(btn => {
         btn.addEventListener('click', async () => {
+            // Prevent double clicks
+            if (btn.disabled) return;
+            btn.disabled = true;
+            
+            // Store original content to restore on error
+            const originalContent = btn.innerHTML;
+            // Optional: Add loading spinner or text
+            btn.innerHTML = '<span class="animate-pulse">Processing...</span>';
+
             const contentId = btn.dataset.contentId;
             try {
                 const response = await fetch(`/subject/api/toggle-complete/${contentId}/`, {
@@ -351,9 +360,16 @@
                 const data = await response.json();
                 if (data.success) {
                     location.reload();
+                } else {
+                    // Re-enable if server returned success:false (e.g. some logic error)
+                    btn.disabled = false;
+                    btn.innerHTML = originalContent;
                 }
             } catch (error) {
                 console.error('Error:', error);
+                // Re-enable on network error
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
             }
         });
     });

@@ -4,12 +4,12 @@ Think of accounting like making a **movie**: First you record scenes (Journal), 
 
 ### **1. THE 4 STEPS OF ACCOUNTING PROCESS**
 
-| Step | What It Means | Book Used | Simple Example |
-|------|---------------|-----------|---------------|
-| **1. Recording** | Write every transaction as it happens | **Journal** | "Bought pen for ₹10 cash" |
-| **2. Classifying** | Group similar transactions together | **Ledger** | All "pen purchases" in one place |
-| **3. Summarizing** | Create final reports | **Trial Balance → Final Accounts** | Profit/Loss + Balance Sheet |
-| **4. Interpreting** | Analyze what it all means | **Reports/Analysis** | "Business made ₹5000 profit!" |
+| Step                | What It Means                         | Book Used                          | Simple Example                   |
+| ------------------- | ------------------------------------- | ---------------------------------- | -------------------------------- |
+| **1. Recording**    | Write every transaction as it happens | **Journal**                        | "Bought pen for ₹10 cash"        |
+| **2. Classifying**  | Group similar transactions together   | **Ledger**                         | All "pen purchases" in one place |
+| **3. Summarizing**  | Create final reports                  | **Trial Balance → Final Accounts** | Profit/Loss + Balance Sheet      |
+| **4. Interpreting** | Analyze what it all means             | **Reports/Analysis**               | "Business made ₹5000 profit!"    |
 
 **Accounting Cycle** (repeats every year): Transactions → Journal → Ledger → Trial Balance → Trading P&L → Balance Sheet → Analysis → Repeat!
 
