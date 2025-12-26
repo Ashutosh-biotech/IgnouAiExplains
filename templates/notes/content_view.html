@@ -37,6 +37,20 @@
         scroll-margin-top: 5rem;
     }
     
+    /* Independent sidebar scrolling */
+    .sidebar-scroll-container {
+        max-height: calc(100vh - 7rem);
+        overflow-y: auto;
+        overflow-x: hidden;
+        /* Hide scrollbar for all browsers */
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+    }
+    
+    .sidebar-scroll-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+    
     /* TOC Styling */
     .toc-nav ul {
         list-style: none;
@@ -202,7 +216,7 @@
 
         <!-- Sidebar (Desktop) -->
         <aside class="hidden lg:block">
-            <div class="sticky top-24 space-y-6">
+            <div class="sticky top-24 space-y-6 sidebar-scroll-container">
                 <!-- Back Link -->
                 <a href="{% url 'notes:subject_detail' subject.code %}"
                     class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
