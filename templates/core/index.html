@@ -1,160 +1,140 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block title %}IGNOU Notes Hub - Study Smarter{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section class="relative overflow-hidden">
-    <!-- Background gradient -->
-    <div
-        class="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-transparent to-accent/10 dark:from-primary-500/5 dark:to-accent/5">
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
-        <div class="text-center animate-fade-in">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-                Study <span class="gradient-text">Smarter</span>, Not Harder
-            </h1>
-            <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10">
-                Clean, fast-loading study materials for IGNOU students.
-                Track your progress and ace your exams.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                {% if user.is_authenticated %}
-                <a href="{% url 'accounts:dashboard' %}"
-                    class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary-500/25 animate-slide-up">
-                    <span>Go to Dashboard</span>
-                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                </a>
-                {% else %}
-                <a href="{% url 'accounts:login' %}"
-                    class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary-500/25 animate-slide-up">
-                    <span>Get Started Free</span>
-                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                </a>
-                {% endif %}
-                <a href="{% url 'notes:subject_list' %}"
-                    class="inline-flex items-center justify-center px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold rounded-xl border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:scale-105 animate-slide-up"
-                    style="animation-delay: 100ms;">
-                    Browse Subjects
-                </a>
-            </div>
+<section class="relative pt-32 pb-40 lg:pt-48 lg:pb-56 overflow-hidden">
+    <!-- Decorative Elements -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-brand-500/20 to-purple-500/20 rounded-full blur-3xl opacity-50 -z-10 animate-blob"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in" style="animation-delay: 0.1s">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
+            </span>
+            <span class="text-sm font-semibold text-slate-700">The Ultimate Study Companion</span>
+        </div>
+        
+        <h1 class="text-6xl lg:text-8xl font-black mb-8 leading-tight tracking-tight animate-fade-in" style="animation-delay: 0.2s">
+            Master Your<br>
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-purple-600 to-brand-600 bg-size-200 animate-gradient">IGNOU Exams</span>
+        </h1>
+        
+        <p class="text-xl lg:text-2xl text-slate-600 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in" style="animation-delay: 0.3s">
+            Professional notes, smart progress tracking, and curated question banks to help you score higher with less stress.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-5 justify-center items-center animate-fade-in" style="animation-delay: 0.4s">
+            {% if user.is_authenticated %}
+            <a href="{% url 'accounts:dashboard' %}" class="group px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl shadow-xl hover:shadow-2xl hover:bg-slate-800 transition-all hover:-translate-y-1">
+                Go to Dashboard
+                <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            {% else %}
+            <a href="{% url 'accounts:login' %}" class="group px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl shadow-xl hover:shadow-2xl hover:bg-slate-800 transition-all hover:-translate-y-1">
+                Get Started Free
+                <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            {% endif %}
+            <a href="{% url 'notes:subject_list' %}" class="px-8 py-4 glass text-slate-900 font-bold rounded-2xl hover:bg-white/90 transition-all hover:-translate-y-1">
+                Explore Subjects
+            </a>
         </div>
     </div>
 </section>
 
-<!-- Features Section -->
-<section class="py-20 bg-white dark:bg-gray-800/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-center mb-12">
-            Why <span class="gradient-text">IGNOU Notes Hub</span>?
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Features Grid -->
+<section class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
             <!-- Feature 1 -->
-            <div class="group p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-slide-up"
-                style="animation-delay: 0ms;">
-                <div
-                    class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <span class="text-2xl">🚀</span>
+            <div class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-3xl mb-6 text-blue-600">
+                    ⚡
                 </div>
-                <h3 class="text-lg font-semibold mb-2">Fast Loading</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">
-                    Clean, optimized pages that load instantly. No distractions.
+                <h3 class="text-xl font-bold mb-3 text-slate-900">Lightning Fast</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Zero bloat. Instant loading. Designed for efficient studying even on slow connections.
                 </p>
             </div>
-
+            
             <!-- Feature 2 -->
-            <div class="group p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-slide-up"
-                style="animation-delay: 100ms;">
-                <div
-                    class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <span class="text-2xl">📊</span>
+            <div class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-3xl mb-6 text-purple-600">
+                    🎯
                 </div>
-                <h3 class="text-lg font-semibold mb-2">Progress Tracking</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">
-                    Track completion per subject with charts and stay motivated.
+                <h3 class="text-xl font-bold mb-3 text-slate-900">Exam Focused</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Curated content targeting high-probability questions and core syllabus topics.
                 </p>
             </div>
-
+            
             <!-- Feature 3 -->
-            <div class="group p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-slide-up"
-                style="animation-delay: 200ms;">
-                <div
-                    class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <span class="text-2xl">📝</span>
+            <div class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl mb-6 text-emerald-600">
+                    📱
                 </div>
-                <h3 class="text-lg font-semibold mb-2">Notes + Questions</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">
-                    Study notes and previous year papers in one place.
-                </p>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="group p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-slide-up"
-                style="animation-delay: 300ms;">
-                <div
-                    class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <span class="text-2xl">🔒</span>
-                </div>
-                <h3 class="text-lg font-semibold mb-2">Secure Login</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm">
-                    Sign in with Google - quick, safe, no password needed.
+                <h3 class="text-xl font-bold mb-3 text-slate-900">Mobile First</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Beautiful reading experience on any device. Study on the go without compromise.
                 </p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Subjects Preview -->
+<!-- Popular Subjects -->
 {% if subjects %}
-<section class="py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-center mb-4">Popular Subjects</h2>
-        <p class="text-gray-600 dark:text-gray-400 text-center mb-12">Start learning from our most popular courses</p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<section class="py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-12">
+            <div>
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Popular Subjects</h2>
+                <p class="text-lg text-slate-600">Start your learning journey here</p>
+            </div>
+            <a href="{% url 'notes:subject_list' %}" class="hidden sm:inline-flex items-center gap-2 font-bold text-brand-600 hover:text-brand-700 transition-colors">
+                View All <span aria-hidden="true">→</span>
+            </a>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for subject in subjects %}
-            <a href="{% url 'notes:subject_detail' subject.code %}"
-                class="group block p-6 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl animate-slide-up"
-                style="animation-delay: {{ forloop.counter0|add:0 }}00ms;">
-                <div class="flex items-start gap-4">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/50 dark:to-primary-800/50 rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+            <a href="{% url 'notes:subject_detail' subject.code %}" class="group glass p-6 rounded-3xl hover:border-brand-300 transition-all hover:shadow-2xl hover:shadow-brand-500/10">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg shadow-brand-500/30 group-hover:scale-110 transition-transform duration-300">
                         {{ subject.icon }}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <span
-                            class="text-xs font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-2">
                             {{ subject.code }}
                         </span>
-                        <h3
-                            class="text-lg font-semibold mt-1 truncate group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors line-clamp-1">
                             {{ subject.title }}
                         </h3>
-                        <div class="flex items-center gap-3 mt-2 text-sm text-gray-500 dark:text-gray-400">
-                            <span>📝 {{ subject.get_notes_count }} Notes</span>
-                            <span>❓ {{ subject.get_questions_count }} Questions</span>
-                        </div>
                     </div>
+                </div>
+                
+                <div class="flex items-center gap-4 pt-6 border-t border-slate-100">
+                    <div class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        {{ subject.get_notes_count }} Notes
+                    </div>
+                    {% if subject.get_questions_count > 0 %}
+                    <div class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        {{ subject.get_questions_count }} Qs
+                    </div>
+                    {% endif %}
                 </div>
             </a>
             {% endfor %}
         </div>
-
-        <div class="text-center mt-10">
-            <a href="{% url 'notes:subject_list' %}"
-                class="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold hover:underline">
-                View All Subjects
-                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+        
+        <div class="mt-12 text-center sm:hidden">
+            <a href="{% url 'notes:subject_list' %}" class="inline-flex items-center gap-2 font-bold text-brand-600 hover:text-brand-700 transition-colors">
+                View All Subjects <span aria-hidden="true">→</span>
             </a>
         </div>
     </div>
@@ -162,20 +142,34 @@
 {% endif %}
 
 <!-- CTA Section -->
-<section class="py-20 bg-gradient-to-r from-primary-600 to-accent">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Ready to Ace Your Exams?
-        </h2>
-        <p class="text-lg text-white/80 mb-8">
-            Join thousands of IGNOU students who trust Notes Hub for their studies.
+<section class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-slate-900 -z-20"></div>
+    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 -z-10"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl">
+        <div class="absolute -top-24 right-0 w-96 h-96 bg-brand-500 rounded-full blur-3xl opacity-20"></div>
+        <div class="absolute -bottom-24 left-0 w-96 h-96 bg-purple-500 rounded-full blur-3xl opacity-20"></div>
+    </div>
+    
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Ready to Excel in Your Exams?</h2>
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+            Join thousands of smart students who trust IGNOU Notes Hub for their preparation.
         </p>
         {% if not user.is_authenticated %}
-        <a href="{% url 'accounts:login' %}"
-            class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary-600 font-bold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl">
-            Start Learning Now - It's Free!
+        <a href="{% url 'accounts:login' %}" class="inline-block px-10 py-5 bg-white text-slate-900 font-bold rounded-2xl shadow-2xl hover:scale-105 transition-all">
+            Start Learning Now
         </a>
         {% endif %}
     </div>
 </section>
+
+<style>
+    .bg-size-200 { background-size: 200% 200%; }
+    .animate-gradient { animation: gradient 8s linear infinite; }
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+</style>
 {% endblock %}

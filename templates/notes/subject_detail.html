@@ -1,136 +1,120 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}{{ subject.code }} - {{ subject.title }} | IGNOU Notes Hub{% endblock %}
 
-{% block meta %}
-<meta name="description" content="Study notes, practice questions, and resources for {{ subject.code }} - {{ subject.title }}.">
-<meta property="og:title" content="{{ subject.code }} - {{ subject.title }} | IGNOU Notes Hub">
-<meta property="og:description" content="{{ subject.description|default:'Study notes, practice questions, and exam resources.'|truncatechars:160 }}">
-<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
-<meta property="og:url" content="{{ request.build_absolute_uri }}">
-<meta property="og:type" content="article">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{{ subject.code }} - {{ subject.title }}">
-<meta name="twitter:description" content="{{ subject.description|default:'Study notes and exam resources.'|truncatechars:160 }}">
-<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
-{% endblock %}
-
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
+<div class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6 animate-fade-in">
-        <a href="{% url 'notes:subject_list' %}"
-            class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Subjects</a>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg>
-        <span class="text-gray-900 dark:text-white font-medium">{{ subject.code }}</span>
+    <nav class="flex items-center gap-2 text-sm font-semibold text-slate-500 mb-8 animate-fade-in">
+        <a href="{% url 'notes:subject_list' %}" class="hover:text-brand-600 transition-colors">Subjects</a>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span class="text-slate-900">{{ subject.code }}</span>
     </nav>
 
-    <!-- Subject Header -->
-    <header class="flex flex-col sm:flex-row items-start gap-6 mb-8 animate-slide-up">
-        <div
-            class="w-20 h-20 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/50 dark:to-primary-800/50 rounded-2xl flex items-center justify-center text-4xl">
-            {{ subject.icon }}
-        </div>
-        <div class="flex-1">
-            <span
-                class="inline-block text-sm font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-2">
-                {{ subject.code }}
-            </span>
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">{{ subject.title }}</h1>
-            {% if subject.description %}
-            <p class="text-gray-600 dark:text-gray-400">{{ subject.description }}</p>
-            {% endif %}
+    <!-- Header -->
+    <header class="relative overflow-hidden glass rounded-3xl p-8 lg:p-12 mb-10 border border-white/50 animate-fade-in">
+        <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl -z-10"></div>
+        <div class="flex flex-col md:flex-row items-start gap-8 relative z-10">
+            <div class="w-24 h-24 lg:w-32 lg:h-32 bg-gradient-to-br from-brand-500 to-brand-600 rounded-3xl flex items-center justify-center text-5xl lg:text-6xl text-white shadow-2xl shadow-brand-500/30 transform hover:rotate-3 transition-transform duration-300">
+                {{ subject.icon }}
+            </div>
+            <div class="flex-1">
+                <span class="inline-block text-xs font-bold text-brand-700 uppercase tracking-widest bg-brand-50 border border-brand-100 px-3 py-1.5 rounded-lg mb-4">
+                    {{ subject.code }}
+                </span>
+                <h1 class="text-3xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
+                    {{ subject.title }}
+                </h1>
+                {% if subject.description %}
+                <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+                    {{ subject.description }}
+                </p>
+                {% endif %}
+            </div>
+            <div class="flex gap-4 self-center md:self-start">
+                <div class="text-center px-6 py-3 bg-white/50 rounded-2xl border border-white/60 shadow-sm">
+                    <span class="block text-2xl font-bold text-brand-600">{{ notes|length }}</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Notes</span>
+                </div>
+                <div class="text-center px-6 py-3 bg-white/50 rounded-2xl border border-white/60 shadow-sm">
+                    <span class="block text-2xl font-bold text-brand-600">{{ questions|length }}</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Questions</span>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- Tabs -->
-    <div class="flex gap-2 mb-6 border-b border-gray-200 dark:border-gray-700 animate-slide-up"
-        style="animation-delay: 100ms;">
-        <button class="tab-btn px-6 py-3 text-sm font-medium border-b-2 transition-all active" data-tab="notes">
-            📝 Notes
-            <span class="ml-1 px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded-full text-xs">{{ notes|length }}</span>
+    <div class="mb-8 border-b border-slate-200/60 flex items-center gap-8 animate-fade-in" style="animation-delay: 100ms">
+        <button class="tab-btn pb-4 px-2 text-lg font-bold border-b-2 transition-all duration-200 active" data-tab="notes">
+            Notes
         </button>
-        <button class="tab-btn px-6 py-3 text-sm font-medium border-b-2 transition-all" data-tab="questions">
-            ❓ Practice Questions
-            <span class="ml-1 px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded-full text-xs">{{ questions|length }}</span>
+        <button class="tab-btn pb-4 px-2 text-lg font-bold border-b-2 transition-all duration-200 text-slate-500 border-transparent hover:text-slate-700" data-tab="questions">
+            Questions
         </button>
     </div>
 
     <!-- Notes Tab -->
-    <div class="tab-content active animate-fade-in" id="notes-tab">
+    <div class="tab-content active animate-fade-in" id="notes-tab" style="animation-delay: 200ms">
         {% if notes %}
-        <div class="space-y-3">
+        <div class="space-y-4">
             {% for note in notes %}
-            <a href="{% url 'notes:content_view' subject.code note.slug %}"
-                class="group flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 hover:shadow-lg transition-all duration-300 {% if note.id in completed_ids %}border-l-4 border-l-green-500{% endif %}">
-                <div
-                    class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                    📄
+            <a href="{% url 'notes:content_view' subject.code note.slug %}" class="group flex items-center gap-6 p-6 glass rounded-2xl hover:border-brand-300 hover:shadow-lg transition-all duration-300 {% if note.id in completed_ids %}border-emerald-200 bg-emerald-50/30{% endif %}">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 {% if note.id in completed_ids %}bg-emerald-100 text-emerald-600{% else %}bg-white text-brand-500{% endif %}">
+                    {% if note.id in completed_ids %}✓{% else %}📄{% endif %}
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3
-                        class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors truncate">
+                    <h3 class="font-bold text-lg text-slate-900 group-hover:text-brand-600 transition-colors truncate">
                         {{ note.title }}
                     </h3>
+                    {% if note.id in completed_ids %}
+                    <span class="text-xs font-semibold text-emerald-600 mt-1 inline-block">Completed</span>
+                    {% else %}
+                    <span class="text-xs font-semibold text-slate-500 mt-1 inline-block">Read now</span>
+                    {% endif %}
                 </div>
-                {% if note.id in completed_ids %}
-                <span
-                    class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium rounded-full">
-                    ✓ Completed
-                </span>
-                {% endif %}
-                <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+                <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-brand-600 group-hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
             </a>
             {% endfor %}
         </div>
         {% else %}
-        <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-xl">
-            <p class="text-gray-500 dark:text-gray-400">No notes available for this subject yet.</p>
+        <div class="text-center py-20 bg-slate-50/50 rounded-3xl border border-dashed border-slate-300">
+            <div class="text-6xl mb-4 grayscale opacity-50">📄</div>
+            <p class="text-slate-500 font-medium">No notes available yet for this subject.</p>
         </div>
         {% endif %}
     </div>
 
     <!-- Questions Tab -->
-    <div class="tab-content hidden" id="questions-tab">
+    <div class="tab-content hidden animate-fade-in" id="questions-tab">
         {% if questions %}
-        <div class="space-y-3">
+        <div class="space-y-4">
             {% for question in questions %}
-            <a href="{% url 'notes:content_view' subject.code question.slug %}"
-                class="group flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 hover:shadow-lg transition-all duration-300">
-                <div
-                    class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+            <a href="{% url 'notes:content_view' subject.code question.slug %}" class="group flex items-center gap-6 p-6 glass rounded-2xl hover:border-purple-300 hover:shadow-lg transition-all duration-300">
+                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-2xl text-purple-600 shadow-sm transition-transform duration-300 group-hover:scale-110">
                     📋
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3
-                        class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors truncate">
+                    <h3 class="font-bold text-lg text-slate-900 group-hover:text-purple-600 transition-colors truncate">
                         {{ question.title }}
                     </h3>
+                    {% if question.year %}
+                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-100">
+                        {{ question.year }}
+                    </span>
+                    {% endif %}
                 </div>
-                {% if question.year %}
-                <span
-                    class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-medium rounded-full">
-                    {{ question.year }}
-                </span>
-                {% endif %}
-                <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+                <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
             </a>
             {% endfor %}
         </div>
         {% else %}
-        <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-xl">
-            <p class="text-gray-500 dark:text-gray-400">No question papers available for this subject yet.</p>
+        <div class="text-center py-20 bg-slate-50/50 rounded-3xl border border-dashed border-slate-300">
+            <div class="text-6xl mb-4 grayscale opacity-50">📋</div>
+            <p class="text-slate-500 font-medium">No questions available yet for this subject.</p>
         </div>
         {% endif %}
     </div>
@@ -138,25 +122,29 @@
 
 {% block extra_js %}
 <script>
-    // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            // Update buttons
-            document.querySelectorAll('.tab-btn').forEach(b => {
-                b.classList.remove('active', 'text-primary-600', 'dark:text-primary-400', 'border-primary-600', 'dark:border-primary-400');
-                b.classList.add('text-gray-500', 'border-transparent');
-            });
-            btn.classList.add('active', 'text-primary-600', 'dark:text-primary-400', 'border-primary-600', 'dark:border-primary-400');
-            btn.classList.remove('text-gray-500', 'border-transparent');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
 
-            // Update content
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
-            document.getElementById(btn.dataset.tab + '-tab').classList.remove('hidden');
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Reset tabs
+            tabs.forEach(t => {
+                t.classList.remove('active', 'text-brand-600', 'border-brand-600');
+                t.classList.add('text-slate-500', 'border-transparent', 'hover:text-slate-700');
+            });
+            // Activate clicked
+            btn.classList.add('active', 'text-brand-600', 'border-brand-600');
+            btn.classList.remove('text-slate-500', 'border-transparent', 'hover:text-slate-700');
+            
+            // Switch content
+            contents.forEach(c => c.classList.add('hidden'));
+            const targetId = btn.dataset.tab + '-tab';
+            document.getElementById(targetId).classList.remove('hidden');
         });
     });
 
-    // Set initial active state
-    document.querySelector('.tab-btn.active').classList.add('text-primary-600', 'dark:text-primary-400', 'border-primary-600', 'dark:border-primary-400');
+    // Initialize Active State Styling
+    document.querySelector('.tab-btn.active').classList.add('text-brand-600', 'border-brand-600');
 </script>
 {% endblock %}
 {% endblock %}

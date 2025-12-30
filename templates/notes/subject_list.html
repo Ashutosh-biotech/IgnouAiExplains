@@ -1,74 +1,64 @@
 {% extends 'base.html' %}
-
 {% block title %}All Subjects - IGNOU Notes Hub{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Header -->
-    <header class="text-center mb-12 animate-fade-in">
-        <h1 class="text-4xl font-bold mb-4">Browse <span class="gradient-text">Subjects</span></h1>
-        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Select a subject to access notes and question papers. Login to track your progress.
+<div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 relative">
+    <header class="text-center mb-16 animate-fade-in">
+        <h1 class="text-5xl lg:text-6xl font-extrabold mb-6 text-slate-900">
+            Browse <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600">Subjects</span>
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Select a subject to access comprehensive notes, previous year questions, and study materials.
         </p>
     </header>
 
     {% if subjects %}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {% for subject in subjects %}
-        <a href="{% url 'notes:subject_detail' subject.code %}"
-            class="group block bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-primary-300 dark:hover:border-primary-600 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl animate-slide-up"
-            style="animation-delay: {{ forloop.counter0 }}00ms;">
-
-            <!-- Card Content -->
-            <div class="p-6">
-                <div class="flex items-start gap-4">
-                    <div
-                        class="w-16 h-16 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/50 dark:to-primary-800/50 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
-                        {{ subject.icon }}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <span
-                            class="inline-block text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider bg-primary-50 dark:bg-primary-900/30 px-2 py-1 rounded-md mb-2">
-                            {{ subject.code }}
-                        </span>
-                        <h3
-                            class="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                            {{ subject.title }}
-                        </h3>
-                    </div>
+        <a href="{% url 'notes:subject_detail' subject.code %}" class="group glass p-8 rounded-3xl hover:border-brand-400 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 animate-fade-in" style="animation-delay: {{ forloop.counter0|add:1|default:1|stringformat:'d' }}00ms">
+            <div class="flex items-start gap-5 mb-5">
+                <div class="w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center text-4xl shadow-lg shadow-brand-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 text-white">
+                    {{ subject.icon }}
                 </div>
-
-                {% if subject.description %}
-                <p class="mt-4 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
-                    {{ subject.description }}
-                </p>
-                {% endif %}
+                <div class="flex-1 min-w-0">
+                    <span class="inline-block text-xs font-bold text-brand-700 uppercase tracking-widest bg-brand-50 px-3 py-1.5 rounded-lg mb-2 group-hover:bg-brand-100 transition-colors">
+                        {{ subject.code }}
+                    </span>
+                    <h3 class="text-xl font-bold group-hover:text-brand-600 transition-colors leading-tight text-slate-900">
+                        {{ subject.title }}
+                    </h3>
+                </div>
             </div>
-
-            <!-- Card Footer -->
-            <div
-                class="px-6 py-4 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
-                <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                    <span class="flex items-center gap-1">
-                        📝 {{ subject.get_notes_count }} Notes
+            
+            {% if subject.description %}
+            <p class="text-sm text-slate-600 mb-6 line-clamp-2 leading-relaxed h-10">
+                {{ subject.description }}
+            </p>
+            {% endif %}
+            
+            <div class="flex items-center justify-between pt-5 border-t border-slate-200/60 group-hover:border-brand-100 transition-colors">
+                <div class="flex items-center gap-5 text-sm font-semibold text-slate-500 group-hover:text-slate-600 transition-colors">
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        {{ subject.get_notes_count }}
                     </span>
-                    <span class="flex items-center gap-1">
-                        ❓ {{ subject.get_questions_count }} Practice Qs
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        {{ subject.get_questions_count }}
                     </span>
                 </div>
-                <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+                <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </div>
             </div>
         </a>
         {% endfor %}
     </div>
     {% else %}
-    <div class="text-center py-20">
-        <span class="text-7xl block mb-6">📚</span>
-        <h3 class="text-2xl font-semibold mb-3">No subjects available yet</h3>
-        <p class="text-gray-500 dark:text-gray-400 mb-8">Check back soon for study materials!</p>
+    <div class="text-center py-24 glass rounded-3xl">
+        <div class="w-32 h-32 bg-slate-100 rounded-full flex items-center justify-center text-6xl mx-auto mb-6 shadow-xl animate-bounce">📚</div>
+        <h3 class="text-3xl font-bold mb-4 text-slate-900">No subjects available yet</h3>
+        <p class="text-slate-500 text-lg">Check back soon for study materials!</p>
     </div>
     {% endif %}
 </div>
