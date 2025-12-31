@@ -5,7 +5,7 @@ from django.views.decorators.http import require_POST
 from django.utils import timezone
 import json
 
-from .models import Subject, ContentBlock, UserProgress, ReadingSession
+from .models import Subject, ContentBlock, UserProgress, ReadingSession, Quiz, FlashcardSet
 from .utils import get_markdown_content
 
 
@@ -106,6 +106,10 @@ def content_view(request, code, slug):
     # Remove extra whitespace/newlines
     meta_description = " ".join(meta_description.split())
 
+    # Check for related quiz and flashcards
+    quiz = getattr(content, 'quiz', None)
+    flashcard_set = getattr(content, 'flashcard_set', None)
+
     return render(request, 'notes/content_view.html', {
         'subject': subject,
         'content': content,
@@ -115,6 +119,8 @@ def content_view(request, code, slug):
         'prev_content': prev_content,
         'next_content': next_content,
         'meta_description': meta_description,
+        'quiz': quiz,
+        'flashcard_set': flashcard_set,
     })
 
 
@@ -188,3 +194,58 @@ def update_reading_time(request):
         return JsonResponse({'success': True})
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+def quiz_detail(request, quiz_id):
+    """Render quiz page."""
+    quiz = get_object_or_404(Quiz, id=quiz_id)
+    questions = quiz.questions.all()
+    
+    if request.method == 'POST':
+        score = 0
+        total = questions.count()
+        results = []
+        
+        for question in questions:
+            selected_ids = request.POST.getlist(f'question_{question.id}')
+            # Convert strings to integers for comparison
+            selected_ids = [int(i) for i in selected_ids if i.isdigit()]
+            
+            correct_ids = list(question.choices.filter(is_correct=True).values_list('id', flat=True))
+            
+            is_correct = set(selected_ids) == set(correct_ids)
+            if is_correct:
+                score += 1
+            
+            results.append({
+                'question': question,
+                'selected_ids': selected_ids,
+                'correct_ids': correct_ids,
+                'is_correct': is_correct
+            })
+            
+        percentage = int((score / total) * 100) if total > 0 else 0
+        
+        return render(request, 'notes/quiz_result.html', {
+            'quiz': quiz,
+            'score': score,
+            'total': total,
+            'percentage': percentage,
+            'results': results,
+        })
+
+    return render(request, 'notes/quiz_detail.html', {
+        'quiz': quiz,
+        'questions': questions,
+    })
+
+
+def flashcard_view(request, set_id):
+    """Render flashcard set."""
+    flashcard_set = get_object_or_404(FlashcardSet, id=set_id)
+    cards = flashcard_set.cards.all()
+    return render(request, 'notes/flashcard_view.html', {
+        'flashcard_set': flashcard_set,
+        'cards': cards,
+    })
+

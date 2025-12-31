@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Results: {{ quiz.title }} - IGNOU Notes{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Score Header -->
+    <div class="glass p-8 mb-8 text-center rounded-2xl animate-fade-in">
+        <div class="inline-block relative mb-4">
+            <svg class="w-32 h-32 transform -rotate-90">
+                <circle cx="64" cy="64" r="60" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-200" />
+                <circle cx="64" cy="64" r="60" stroke="currentColor" stroke-width="8" fill="transparent" class="text-brand-500 transition-all duration-1000 ease-out" stroke-dasharray="377" stroke-dashoffset="377" id="progressCircle" />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center flex-col">
+                <span class="text-3xl font-bold text-slate-900">{{ percentage }}%</span>
+                <span class="text-sm text-slate-500">Score</span>
+            </div>
+        </div>
+        <h1 class="text-2xl font-bold text-slate-900 mb-2">
+            You scored {{ score }} out of {{ total }}
+        </h1>
+        <div class="flex justify-center gap-4 mt-6">
+            <a href="{% url 'notes:quiz_detail' quiz.id %}" class="px-6 py-2.5 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition-colors">
+                Retake Quiz
+            </a>
+            {% if quiz.content_block %}
+            <a href="{% url 'notes:content_view' quiz.subject.code quiz.content_block.slug %}" class="group relative px-6 py-2.5 rounded-full overflow-hidden bg-slate-900 text-white shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5 font-semibold">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-500 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span class="relative">Back to Chapter</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="space-y-6">
+        {% for result in results %}
+        <div class="glass p-6 rounded-2xl animate-fade-in" style="animation-delay: {{ forloop.counter0|add:1 }}00ms;">
+            <div class="flex items-start gap-4 mb-4">
+                <div class="flex-shrink-0 w-8 h-8 rounded-full {% if result.is_correct %}bg-emerald-100 text-emerald-600{% else %}bg-red-100 text-red-600{% endif %} flex items-center justify-center font-bold">
+                    {% if result.is_correct %}✓{% else %}✗{% endif %}
+                </div>
+                <div>
+                    <h3 class="text-lg text-slate-900 font-medium mb-1">{{ result.question.text }}</h3>
+                </div>
+            </div>
+
+            <div class="pl-12 space-y-2">
+                {% for choice in result.question.choices.all %}
+                <div class="p-3 rounded-lg border flex items-center justify-between
+                    {% if choice.id in result.correct_ids %}
+                        bg-emerald-50 border-emerald-300
+                    {% elif choice.id in result.selected_ids and not choice.is_correct %}
+                        bg-red-50 border-red-300
+                    {% else %}
+                        bg-slate-50 border-slate-200 opacity-60
+                    {% endif %}
+                ">
+                    <span class="text-slate-700 font-medium">{{ choice.text }}</span>
+                    {% if choice.id in result.correct_ids %}
+                        <span class="text-xs text-emerald-600 font-semibold px-2 py-1 bg-emerald-100 rounded">Correct Answer</span>
+                    {% elif choice.id in result.selected_ids %}
+                        <span class="text-xs text-red-600 font-semibold px-2 py-1 bg-red-100 rounded">Your Answer</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    // Animate progress circle on load
+    document.addEventListener('DOMContentLoaded', () => {
+        const circle = document.getElementById('progressCircle');
+        const percentage = {{ percentage }};
+        const circumference = 377;
+        const offset = circumference - (percentage / 100) * circumference;
+        // Small delay to ensure transition works
+        setTimeout(() => {
+            circle.style.strokeDashoffset = offset;
+        }, 100);
+    });
+</script>
+{% endblock %}

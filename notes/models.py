@@ -168,3 +168,88 @@ class ReadingSession(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.subject.code} - {self.date} ({self.duration_minutes}min)"
+
+
+class Quiz(models.Model):
+    """Quiz linked to a subject and optionally a content block."""
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='quizzes')
+    content_block = models.OneToOneField(
+        ContentBlock, 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        blank=True, 
+        related_name='quiz',
+        help_text="Optional: Content block this quiz belongs to"
+    )
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        verbose_name_plural = 'Quizzes'
+
+    def __str__(self):
+        return self.title
+
+
+class Question(models.Model):
+    """Question for a quiz."""
+    QUESTION_TYPES = [
+        ('single', 'Single Choice'),
+        ('multi', 'Multiple Choice'),
+    ]
+    
+    quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='questions')
+    text = models.TextField(help_text="Question text")
+    question_type = models.CharField(max_length=10, choices=QUESTION_TYPES, default='single')
+    order = models.IntegerField(default=0)
+    
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.text[:50]
+
+
+class Choice(models.Model):
+    """Answer choice for a question."""
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='choices')
+    text = models.CharField(max_length=500)
+    is_correct = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return self.text
+
+
+class FlashcardSet(models.Model):
+    """Set of flashcards linked to a subject and optionally a content block."""
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='flashcard_sets')
+    content_block = models.OneToOneField(
+        ContentBlock, 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        blank=True, 
+        related_name='flashcard_set',
+        help_text="Optional: Content block these flashcards belong to"
+    )
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+
+class Flashcard(models.Model):
+    """Individual flashcard."""
+    flashcard_set = models.ForeignKey(FlashcardSet, on_delete=models.CASCADE, related_name='cards')
+    front = models.TextField(help_text="Front/Question side")
+    back = models.TextField(help_text="Back/Answer side")
+    order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return f"{self.front[:30]}..."
+

@@ -1,5 +1,46 @@
 from django.contrib import admin
-from .models import Subject, ContentBlock, UserProgress, ReadingSession
+from .models import Subject, ContentBlock, UserProgress, ReadingSession, Quiz, Question, Choice, FlashcardSet, Flashcard
+
+
+class ChoiceInline(admin.TabularInline):
+    model = Choice
+    extra = 4
+
+
+class QuestionInline(admin.TabularInline):
+    model = Question
+    extra = 1
+    show_change_link = True
+
+
+class FlashcardInline(admin.TabularInline):
+    model = Flashcard
+    extra = 3
+
+
+@admin.register(Quiz)
+class QuizAdmin(admin.ModelAdmin):
+    list_display = ['title', 'subject', 'content_block', 'created_at']
+    list_filter = ['subject']
+    search_fields = ['title', 'subject__title']
+    inlines = [QuestionInline]
+
+
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    list_display = ['text', 'quiz', 'question_type', 'order']
+    list_filter = ['quiz', 'question_type']
+    search_fields = ['text', 'quiz__title']
+    inlines = [ChoiceInline]
+
+
+@admin.register(FlashcardSet)
+class FlashcardSetAdmin(admin.ModelAdmin):
+    list_display = ['title', 'subject', 'content_block', 'created_at']
+    list_filter = ['subject']
+    search_fields = ['title', 'subject__title']
+    inlines = [FlashcardInline]
+
 
 
 @admin.register(Subject)
