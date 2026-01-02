@@ -13,16 +13,74 @@
     .sidebar-scroll-container::-webkit-scrollbar { display: none; }
     .sidebar-scroll-container { -ms-overflow-style: none; scrollbar-width: none; }
     
-    /* TOC Styling */
+    /* TOC Styling with proper hierarchy */
     .toc-nav a { 
-        @apply block py-1.5 px-3 rounded-lg text-sm text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-all border-l-2 border-transparent hover:border-brand-300;
+        display: block;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        color: #64748b;
+        transition: all 0.2s;
+        border-left: 2px solid transparent;
     }
-    .toc-nav ul ul { @apply pl-4 mt-1; }
+    .toc-nav a:hover {
+        color: #0284c7;
+        background-color: #f0f9ff;
+        border-left-color: #7dd3fc;
+    }
+    .toc-nav ul { padding-left: 0; margin: 0; list-style: none; }
+    .toc-nav ul ul { padding-left: 1rem; margin-top: 0.25rem; }
+    .toc-nav ul ul ul { padding-left: 1rem; }
     
     /* Prism Overrides */
     pre[class*="language-"] {
-        @apply rounded-xl border border-slate-700/50 shadow-lg !important;
+        border-radius: 0.75rem !important;
+        border: 1px solid rgba(51, 65, 85, 0.5) !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
         background: #1e1e1e !important;
+    }
+    
+    /* Prose Content Indentation Fixes */
+    article.prose ul,
+    article.prose ol {
+        padding-left: 1.5rem !important;
+        margin-left: 0.5rem !important;
+    }
+    
+    article.prose ul ul,
+    article.prose ul ol,
+    article.prose ol ul,
+    article.prose ol ol {
+        padding-left: 1.25rem !important;
+        margin-left: 0.5rem !important;
+    }
+    
+    article.prose li {
+        padding-left: 0.25rem;
+    }
+    
+    /* Heading hierarchy - subtle indentation for subsections */
+    article.prose h2 {
+        margin-top: 2rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    article.prose h3 {
+        margin-left: 0.25rem;
+    }
+    
+    article.prose h4 {
+        margin-left: 0.5rem;
+    }
+    
+    /* Blockquotes with proper indentation */
+    article.prose blockquote {
+        margin-left: 1rem !important;
+        padding-left: 1rem !important;
+        border-left: 4px solid #0ea5e9 !important;
+        background: linear-gradient(to right, #f0f9ff, transparent);
+        border-radius: 0 0.5rem 0.5rem 0;
     }
 </style>
 {% endblock %}
